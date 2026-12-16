@@ -59,7 +59,12 @@ public class Course {
 
     @Override
     public String toString() {
-        String prereq = (prerequisiteCourseCode == null || prerequisiteCourseCode.isEmpty()) ? "None" : prerequisiteCourseCode;
-        return courseCode + " - " + courseName + " (" + creditHours + " hrs | Seats: " + availableSeats + "/" + maxSeats + " | Prereq: " + prereq + ")";
+ String prereq = (prerequisiteCourseCode == null
+        || prerequisiteCourseCode.isEmpty())
+        ? "None"
+        : prerequisiteCourseCode; 
+       return courseCode + " - " + courseName + " (" + creditHours
+        + " hrs | Seats: " + availableSeats + "/" + maxSeats
+        + " | Prereq: " + prereq + ")";
     }
 }
