@@ -56,8 +56,8 @@ public class RegistrationService {
             System.out.println("No courses registered yet.");
         } else {
             for (Course c : student.getRegisteredCourses()) {
-                System.out.println("- " + c.getCourseCode() + ": " + c.getCourseName() + " (" + c.getCreditHours() + " hrs)");
-            }
+              System.out.println("- " + c.getCourseCode() + ": "
+        + c.getCourseName() + " (" + c.getCreditHours() + " hrs)");             }
         }
         System.out.println("Total Registered Credit Hours: " + student.getTotalRegisteredCreditHours() + "/18\n");
     }
