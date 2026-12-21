@@ -1,84 +1,83 @@
-
 package tests;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
 import models.Course;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import services.CourseSearchService;
 
-public class CourseSearchServiceTest {
+class CourseSearchServiceTest {
 
-    public static void main(String[] args) {
-        CourseSearchService service = new CourseSearchService();
+    private CourseSearchService service;
+    private List<Course> courses;
 
-        List<Course> courses = new ArrayList<>();
+    @BeforeEach
+    void setUp() {
+        service = new CourseSearchService();
+
+        courses = new ArrayList<>();
         courses.add(new Course("CS201", "Data Structures", 3, 2, "CS101"));
         courses.add(new Course("SE301", "Software Engineering", 3, 1, null));
         courses.add(new Course("DB201", "Database Systems", 3, 0, null));
+    }
 
-        int passed = 0;
-        int failed = 0;
+    @Test
+    void tc01ShouldFindExistingCourseByCode() {
+        Course result = service.searchByCourseCode(courses, "CS201");
 
-        if (service.searchByCourseCode(courses, "CS201") != null) {
-            passed++;
-            System.out.println("TC01 PASSED: Course found.");
-        } else {
-            failed++;
-            System.out.println("TC01 FAILED");
-        }
+        assertNotNull(result);
+        assertEquals("CS201", result.getCourseCode());
+    }
 
-        if (service.searchByCourseCode(courses, "XX999") == null) {
-            passed++;
-            System.out.println("TC02 PASSED: Missing course returns null.");
-        } else {
-            failed++;
-            System.out.println("TC02 FAILED");
-        }
+    @Test
+    void tc02ShouldReturnNullForMissingCourse() {
+        Course result = service.searchByCourseCode(courses, "XX999");
 
-        if (service.searchByCourseCode(courses, "cs201") != null) {
-            passed++;
-            System.out.println("TC03 PASSED: Case-insensitive search.");
-        } else {
-            failed++;
-            System.out.println("TC03 FAILED");
-        }
+        assertNull(result);
+    }
 
-        if (service.searchByCourseCode(courses, "  ") == null) {
-            passed++;
-            System.out.println("TC04 PASSED: Blank code handled.");
-        } else {
-            failed++;
-            System.out.println("TC04 FAILED");
-        }
+    @Test
+    void tc03ShouldFindCourseRegardlessOfLetterCase() {
+        Course result = service.searchByCourseCode(courses, "cs201");
 
-        if (service.searchByCourseCode(null, "CS201") == null) {
-            passed++;
-            System.out.println("TC05 PASSED: Null list handled.");
-        } else {
-            failed++;
-            System.out.println("TC05 FAILED");
-        }
+        assertNotNull(result);
+        assertEquals("CS201", result.getCourseCode());
+    }
 
+    @Test
+    void tc04ShouldReturnNullForBlankCourseCode() {
+        Course result = service.searchByCourseCode(courses, "  ");
+
+        assertNull(result);
+    }
+
+    @Test
+    void tc05ShouldReturnNullWhenCourseListIsNull() {
+        Course result = service.searchByCourseCode(null, "CS201");
+
+        assertNull(result);
+    }
+
+    @Test
+    void tc06ShouldReturnOnlyCoursesWithAvailableSeats() {
         List<Course> available = service.getAvailableCourses(courses);
 
-        if (available.size() == 2) {
-            passed++;
-            System.out.println("TC06 PASSED: Only available courses returned.");
-        } else {
-            failed++;
-            System.out.println("TC06 FAILED");
-        }
+        assertEquals(2, available.size());
+        assertEquals("CS201", available.get(0).getCourseCode());
+        assertEquals("SE301", available.get(1).getCourseCode());
+    }
 
-        if (service.getAvailableCourses(null).isEmpty()) {
-            passed++;
-            System.out.println("TC07 PASSED: Null list returns empty list.");
-        } else {
-            failed++;
-            System.out.println("TC07 FAILED");
-        }
+    @Test
+    void tc07ShouldReturnEmptyListWhenCourseListIsNull() {
+        List<Course> available = service.getAvailableCourses(null);
 
-        System.out.println("----------------------");
-        System.out.println("Passed: " + passed);
-        System.out.println("Failed: " + failed);
+        assertNotNull(available);
+        assertTrue(available.isEmpty());
     }
 }
